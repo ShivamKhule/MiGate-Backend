@@ -25,17 +25,31 @@ require_once __DIR__.'/../modules/vehicles/VehicleController.php';
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'];
 
+// For debugging - uncomment to see what's being processed
+// error_log("Original URI: " . $uri);
+
 // Remove the base path to match routes correctly
+// Handle both cases: with and without index.php in the URL
 $basePath = '/mygate-backend-FULL/public';
 if (strpos($uri, $basePath) === 0) {
     $uri = substr($uri, strlen($basePath));
 }
 
-// Also handle API prefix
-$apiPrefix = '/api';
-if (strpos($uri, $apiPrefix) !== 0) {
-    $uri = $apiPrefix . $uri;
+// Also handle the case where index.php is in the path
+if (strpos($uri, '/index.php') === 0) {
+    $uri = substr($uri, 10); // Remove '/index.php'
 }
+
+// Handle API prefix - ensure all routes start with /api/
+if (strpos($uri, '/api/') !== 0) {
+    // If it doesn't start with /api/, check if it should
+    if (preg_match('/^\/(buildings|auth|visitors|admin|accounting|communications|amenities|helpdesk|security|vehicles)/', $uri, $matches)) {
+        $uri = '/api' . $uri;
+    }
+}
+
+// For debugging - uncomment to see processed URI
+// error_log("Processed URI: " . $uri);
 
 // Route matching
 try {
@@ -345,7 +359,7 @@ try {
     }
     
     // If no route matched, return 404
-    Response::notFound("API endpoint not found");
+    Response::notFound("API endpoint not found: " . $uri);
     
 } catch(Exception $e) {
     error_log("API Error: " . $e->getMessage());

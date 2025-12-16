@@ -1,0 +1,56 @@
+# Dependencies
+/vendor/
+/composer.phar
+
+# Environment variables
+.env
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+Thumbs.db
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Icon?
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# Tests
+/tests/logs
+/tests/tmp
+/tests/bootstrap.php
+
+# Documentation
+/documentations/*.pdf
+/documentations/*.docx
+
+# Postman collections (keep the main one)
+/postman collections/
+
+# Backup files
+*.bak
+*.backup
+
+# Deployment
+/.github/
+/deploy/
+
+# Compiled files
+*.o
+*.pyc
+*.class
